@@ -10,7 +10,6 @@ app.secret_key = "1234567890"
 #api urls
 geocoding_api = r"https://geocoding-api.open-meteo.com/v1/search"
 forcast_api = r"https://api.open-meteo.com/v1/forecast"
-ip_api = fr"http://ip-api.com/json/"
 aqi_api = r"https://air-quality-api.open-meteo.com/v1/air-quality"
 #weather codes
 weather_code = {
@@ -45,23 +44,6 @@ weather_code = {
 	"99": "Thunderstorm with heavy hail"
 }
 
-#background file names
-backgrounds = {
-	'clear_':{0,1,-1},
-	'fog_' : {45,48,},
-	'thunderstorm_' : {99,97,96,95},
-	'rain_' : {51,53,55,56,57,61,63,65,66,67,81,82,80},
-	'cloudy_' : {2,3,},
-	'snowfall_' : {77,71,73,75,85,86},
-}
-
-
-def _getcity(ipaddr):
-	try:
-		return requests.get(ip_api+ipaddr).json().get('city','london')
-	except Exception as e:
-		return 'london'
-
 def _get_geocode(city):
 	geocode_param = {
 		"name" : city,
@@ -85,13 +67,13 @@ def _getweather(lat,lon):
 	lat = lat,
 	lon = lon,
 	forecast_param ={
-		"latitude" : lat,
-		"longitude" : lon,
-		"current" : ["temperature_2m" , "is_day", "weather_code", "apparent_temperature"],
-		"daily": ["temperature_2m_max", "temperature_2m_min", "moonset", "moonrise", "sunset", "sunrise"],
-		"forecast_days" : 1,
-		"temperature_unit": "celsius",
-		"timezone": "auto",
+			"latitude": lat,
+			"longitude": lon,
+			"daily": ["temperature_2m_min", "temperature_2m_max"],
+			"current": ["temperature_2m", "weather_code", "apparent_temperature", "wind_speed_10m", "wind_direction_10m"],
+			"timezone": "auto",
+			"forecast_days": 1,
+			"temperature_unit": "celsius",
 	}
 	try:
 		return requests.get(forcast_api,params= forecast_param , timeout=5).json()
@@ -127,11 +109,7 @@ def weather_app():
 	if request.method == 'POST':
 		city = request.form.get('city')
 	else :
-		if request.headers.getlist("X-Forwarded-For"):
-			user_ip = request.headers.getlist("X-Forwarded-For")[0].split(',')[0].strip()
-		else:
-			user_ip = request.remote_addr
-		city = _getcity(user_ip)
+		city = "london"
 	location = _get_geocode(city)
 
 	if location == 'none':
@@ -160,15 +138,6 @@ def weather_app():
 	min_tmp = daily_weather.get('temperature_2m_min','N/A')[0]
 	is_day = int(current_weather.get('is_day',-1))
 
-	background_vid = r"../static/backgrounds/"
-	for i in backgrounds:
-		if current_code in backgrounds[i]:
-			background_vid += str(i)
-			break;
-	if is_day:
-		background_vid += 'day.png' #mp4
-	else:
-		background_vid += 'night.png' #mp4
 	if not(current_weather or daily_weather):
 		flash("Request limit reached. To ensure system stability, please try again later. We appreciate your patience.")
 
@@ -185,7 +154,6 @@ def weather_app():
 							min_tmp = min_tmp,
 							max_tmp = max_tmp,
 							country = country,
-							background_vid = background_vid,
 							)
 
 if __name__ == "__main__" :

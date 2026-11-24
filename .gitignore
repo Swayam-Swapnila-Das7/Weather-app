@@ -10,3 +10,5 @@ test.py
 *.mp4
 
 *.log
+
+.env
