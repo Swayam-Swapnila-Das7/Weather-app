@@ -87,7 +87,7 @@ def _get_aqi(lat,lon):
 	aqi_param = {
 		"latitude" : lat,
 		"longitude" : lon,
-		"current" : ['us_aqi','uv_index'],
+		"current" : ['us_aqi','uv_index','ozone'],
 		"forecast_days" :1 ,
 		"temperature_unit": "celsius",
 		"timezone": "auto",
@@ -130,13 +130,12 @@ def weather_app():
 	current_condition = weather_code.get(str(current_code),'N/A')
 	uv = aqi_response.get('uv_index','N/A')
 	aqi = aqi_response.get('us_aqi','N/A')
-	sunrise = time_convert(daily_weather.get('sunrise','N/A')[0])
-	sunset = time_convert(daily_weather.get('sunset','N/A')[0])
-	moonrise = time_convert(daily_weather.get('moonrise','N/A')[0])
-	moonset = time_convert(daily_weather.get('moonset','N/A')[0])
+	ozone = aqi_response.get('ozone','N/A')
 	max_tmp = daily_weather.get('temperature_2m_max','N/A')[0]
 	min_tmp = daily_weather.get('temperature_2m_min','N/A')[0]
-	is_day = int(current_weather.get('is_day',-1))
+	windSpeed = current_weather.get('wind_speed_10m','N/A')
+	windDir = current_weather.get('wind_direction_10m','N/A')
+	AprTmp = current_weather.get('apparent_temperature','N/A')
 
 	if not(current_weather or daily_weather):
 		flash("Request limit reached. To ensure system stability, please try again later. We appreciate your patience.")
@@ -147,13 +146,13 @@ def weather_app():
 							current_condition = current_condition,
 							uv = uv,
 							aqi = aqi,
-							sunrise =sunrise,
-							sunset = sunset,
-							moonrise = moonrise,
-							moonset = moonset ,
+							windDir = windDir,
+							windSpeed = windSpeed,
 							min_tmp = min_tmp,
 							max_tmp = max_tmp,
 							country = country,
+							AprTmp = AprTmp,
+							ozone = ozone ,
 							)
 
 if __name__ == "__main__" :
