@@ -73,13 +73,14 @@ nav form{
 	justify-content: flex-start;
 	align-items: center;
 	gap: 8px;
+	width: 100%;
 }
 nav input{
 	font-size: 20px;
 	border: none;
 	background: var(--search-bar-bg);
 	color: var(--search-bar-fg);
-	width: 360px;
+	width: 78%;
 	border-radius: 8px;
 	height: 46px;
 	padding: 8px 12px;
@@ -95,7 +96,7 @@ nav button{
 	border-radius: 8px;
 	background: var(--search-btn-bg);
 	color: var(--search-btn-fg);
-	width: 92px;
+	width: 22%;
 	height: 46px;
 }
 

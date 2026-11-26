@@ -12,3 +12,5 @@ test.py
 *.log
 
 .env
+
+README.html

@@ -3,9 +3,11 @@ import requests
 from datetime import datetime
 from waitress import serve
 import os
+from dotenv import load_dotenv
 
+load_dotenv()
 app = Flask(__name__)
-app.secret_key = "1234567890"
+app.secret_key = os.getenv("SECRET_KEY")
 
 #api urls
 geocoding_api = r"https://geocoding-api.open-meteo.com/v1/search"
