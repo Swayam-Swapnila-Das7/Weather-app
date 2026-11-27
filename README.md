@@ -14,9 +14,9 @@
 </ul>
 
 
-```
+```bash
 #Copy the repository
-https://github.com/Swayam-Swapnila-Das7/Weather-app.git
+git clone https://github.com/Swayam-Swapnila-Das7/Weather-app.git
 
 #move to the folder/repository
 cd Weather-app
