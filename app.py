@@ -95,7 +95,7 @@ def _get_aqi(lat,lon):
 		"timezone": "auto",
 	}
 	try:
-		return requests.get(aqi_api,params = aqi_param,timeout=5).json().get('current','none')
+		return requests.get(aqi_api,params = aqi_param,timeout=5).json().get('current',{})
 	except requests.exceptions.RequestException as req_err:
 		return {}
 
