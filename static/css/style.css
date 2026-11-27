@@ -46,16 +46,16 @@ header{
 	text-align: center;
 }
 header h1{
-	font-size: 100px;
+	font-size: clamp(1.6rem, 10vw, 100px);
 }
 header h4{
-	font-size: 28px;
+	font-size: clamp(12px, 6vw, 28px);
 }
 nav,
 .current-weather{
 	background: var(--bg-color);
 	backdrop-filter: blur(10px) saturate(4);
-	width: 520px;
+	width: min(520px,96dvw);
 	display: flex;
 	flex-direction: column;
 	align-items: flex-start;
@@ -75,8 +75,11 @@ nav form{
 	gap: 8px;
 	width: 100%;
 }
+nav h1{
+	font-size: min(24px, 5vw);
+}
 nav input{
-	font-size: 20px;
+	font-size: clamp(4px, 4vw, 20px);
 	border: none;
 	background: var(--search-bar-bg);
 	color: var(--search-bar-fg);
@@ -91,7 +94,7 @@ nav input:focus{
 }
 
 nav button{
-	font-size: 20px;
+	font-size: clamp(4px, 4vw, 20px);
 	border: none;
 	border-radius: 8px;
 	background: var(--search-btn-bg);
@@ -121,8 +124,9 @@ nav button{
 	flex-direction: column;
 	justify-content: space-evenly;
 	align-items: center;
-	height: 74px;
+	height: min(74px,10vh);
 	width: 100%;
+	padding: 2px 6px;
 }
 
 .social{
@@ -217,11 +221,11 @@ nav button{
 
 .title{
 	color: var(--sub-title-fg);
-	font-size: 12px;
+	font-size: min(12px,4vw);
 }
 .value{
 	color: var(--text-fg);
-	font-size: 18px;
+	font-size: min(18px,6vw);
 	text-align: center;
 }
 
@@ -263,5 +267,17 @@ a,button{
 @media (max-width: 599px){
 	footer{
 		font-size: 15px;
+	}
+	.cards{
+		grid-template-columns: repeat(2, 1fr);
+	}
+}
+
+@media (max-height: 670px){
+	body{
+		margin: 38px 0px;
+	}
+	card{
+		min-height: 76px;
 	}
 }
