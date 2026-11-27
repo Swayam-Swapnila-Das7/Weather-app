@@ -271,6 +271,9 @@ a,button{
 	.cards{
 		grid-template-columns: repeat(2, 1fr);
 	}
+	body{
+		margin: 38px 0px;
+	}
 }
 
 @media (max-height: 670px){
